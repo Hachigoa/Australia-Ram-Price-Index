@@ -15,3 +15,11 @@ create policy "public read retailers" on public.retailers for select using(true)
 create policy "public read products" on public.ram_products for select using(true);
 create policy "public read prices" on public.price_snapshots for select using(true);
 -- No public insert/update/delete policies: browser is read-only.
+
+
+-- Explicit Data API grants.
+-- RLS controls row access for public clients; grants control table-level access.
+grant usage on schema public to anon, authenticated, service_role;
+grant select on public.retailers, public.ram_products, public.price_snapshots, public.current_ram_prices to anon, authenticated;
+grant select, insert, update, delete on public.retailers, public.ram_products, public.price_snapshots to service_role;
+grant usage, select on all sequences in schema public to service_role;
