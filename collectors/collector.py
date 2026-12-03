@@ -91,8 +91,10 @@ def collect():
 
 def write(rows):
  base=os.environ["SUPABASE_URL"].rstrip("/"); key=os.environ["SUPABASE_SECRET_KEY"]
- # Supabase sb_secret_* keys are API keys, not JWTs; send them via apikey only.
+ # Support both Supabase's new sb_secret_* keys and legacy service_role JWT keys.
  H2={"apikey":key,"Content-Type":"application/json","Prefer":"return=minimal"}
+ if not key.startswith("sb_secret_"):
+  H2["Authorization"]="Bearer "+key
  def api(method,table,payload=None,params=None): return requests.request(method,base+"/rest/v1/"+table,headers=H2,json=payload,params=params,timeout=25)
  rc={};pc={}; n=0
  for x in rows:
