@@ -1,1 +1,2 @@
-supabase>=2,<3\nhttpx>=0.27,<1\n
+requests>=2.32,<3
+beautifulsoup4>=4.12,<5
