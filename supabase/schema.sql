@@ -11,8 +11,11 @@ select distinct on(ps.product_id,ps.retailer_id,ps.condition) ps.id snapshot_id,
 from public.price_snapshots ps join public.ram_products p on p.id=ps.product_id join public.retailers r on r.id=ps.retailer_id
 order by ps.product_id,ps.retailer_id,ps.condition,ps.checked_at desc;
 alter table public.retailers enable row level security;alter table public.ram_products enable row level security;alter table public.price_snapshots enable row level security;
+drop policy if exists "public read retailers" on public.retailers;
 create policy "public read retailers" on public.retailers for select using(true);
+drop policy if exists "public read products" on public.ram_products;
 create policy "public read products" on public.ram_products for select using(true);
+drop policy if exists "public read prices" on public.price_snapshots;
 create policy "public read prices" on public.price_snapshots for select using(true);
 -- No public insert/update/delete policies: browser is read-only.
 
