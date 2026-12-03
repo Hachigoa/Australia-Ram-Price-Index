@@ -16,7 +16,13 @@ s=requests.Session(); s.headers.update(H)
 
 def get(u):
  try:
-  r=s.get(u,timeout=25); r.raise_for_status(); time.sleep(.7); return r
+  r=s.get(u,timeout=25)
+  if r.status_code == 429:
+   retry=int(r.headers.get("Retry-After","5") or 5)
+   print("[WARN] 429 rate limited:",u,"retry-after",retry,"s")
+   time.sleep(min(retry,20))
+   return None
+  r.raise_for_status(); time.sleep(.7); return r
  except Exception as e: print("[WARN]",u,e)
 
 def clean(x): return re.sub(r"\s+"," ",x or "").strip()
@@ -85,7 +91,8 @@ def collect():
 
 def write(rows):
  base=os.environ["SUPABASE_URL"].rstrip("/"); key=os.environ["SUPABASE_SECRET_KEY"]
- H2={"apikey":key,"Authorization":"Bearer "+key,"Content-Type":"application/json","Prefer":"return=minimal"}
+ # Supabase sb_secret_* keys are API keys, not JWTs; send them via apikey only.
+ H2={"apikey":key,"Content-Type":"application/json","Prefer":"return=minimal"}
  def api(method,table,payload=None,params=None): return requests.request(method,base+"/rest/v1/"+table,headers=H2,json=payload,params=params,timeout=25)
  rc={};pc={}; n=0
  for x in rows:
