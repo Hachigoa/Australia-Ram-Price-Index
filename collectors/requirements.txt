@@ -1,0 +1,1 @@
+supabase>=2,<3\nhttpx>=0.27,<1\n

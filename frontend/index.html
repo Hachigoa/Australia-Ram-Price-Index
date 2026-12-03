@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AU RAM Watch</title><link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script></head>
+<body>
+<header><div><h1>AU RAM Watch</h1><p>Australian DDR4 & DDR5 RAM price tracker</p></div><span id="status" class="status">Connecting…</span></header>
+<main>
+<nav class="tabs"><button class="active" data-gen="all">All RAM</button><button data-gen="DDR4">DDR4</button><button data-gen="DDR5">DDR5</button></nav>
+<section class="filters">
+<input id="search" placeholder="Search RAM, brand, model or retailer…">
+<select id="cl"><option value="">Any CL</option></select>
+<select id="capacity"><option value="">Any capacity</option></select>
+<select id="condition"><option value="">New + Used</option><option>New</option><option>Used</option></select>
+<select id="sort"><option value="price">Lowest price</option><option value="gb">Lowest $/GB</option><option value="cl">Lowest CL</option><option value="speed">Highest speed</option></select>
+</section>
+<section class="stats"><div><b id="count">0</b><span>Listings</span></div><div><b id="cheapest">—</b><span>Cheapest</span></div><div><b id="ddr4">—</b><span>Cheapest DDR4</span></div><div><b id="ddr5">—</b><span>Cheapest DDR5</span></div></section>
+<section class="table-wrap"><table><thead><tr><th>Product</th><th>Gen</th><th>Speed</th><th>CL</th><th>Capacity</th><th>Condition</th><th>Retailer</th><th>Price</th><th>$/GB</th><th>Checked</th></tr></thead><tbody id="rows"><tr><td colspan="10" class="empty">No real listings yet.</td></tr></tbody></table></section>
+</main><script src="app.js"></script></body></html>
